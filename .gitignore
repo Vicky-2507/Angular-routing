@@ -1,0 +1,17 @@
+# Compiled output
+/dist
+/tmp
+/out-tsc
+
+# Node
+/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+git add .gitignore
+Thumbs.db
+
+# Test & coverage
+/coverage
+testem.log

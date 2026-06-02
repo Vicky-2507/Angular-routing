@@ -1,0 +1,33 @@
+<!-- dashboard.html -->
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand-panel">
+      <p class="brand-kicker">Workspace</p>
+      <h3 class="brand-title">Employee Hub</h3>
+    </div>
+    <nav class="menu">
+      <a routerLink="/dashboard" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" class="item">Dashboard</a>
+      <a routerLink="/dashboard/employee-list" [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="active" class="item">Employee Dashboard</a>
+    </nav>
+  </aside>
+  <section class="main-area">
+    <header class="top-navbar">
+        <h2 class="nav-title">Home</h2>
+        <div class="top-actions">
+          <button type="button" class="top-home-btn" (click)="goHome()">Home</button>
+          <button type="button" class="top-logout-btn" (click)="logout()">Logout</button>
+        </div>
+      </header>
+
+  <main class="content">
+    <ng-container *ngIf="!hasChildRoute(); else childView">
+      <h1>Welcome {{ userName }}!</h1>
+      <p class="subtitle">You are successfully logged in.</p>
+    </ng-container>
+
+    <ng-template #childView>
+      <router-outlet></router-outlet>
+    </ng-template>
+  </main>
+  </section>
+</div>
